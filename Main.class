@@ -1,0 +1,65 @@
+// Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
+import java.util.Scanner;
+
+public class Main {
+   public Main() {
+   }
+
+   public static void main(String[] var0) {
+      Scanner var1 = new Scanner(System.in);
+      Library var2 = new Library();
+
+      while(true) {
+         System.out.println("\n===== Library Menu =====");
+         System.out.println("1. Add Book");
+         System.out.println("2. Add Member");
+         System.out.println("3. Issue Book");
+         System.out.println("4. Return Book");
+         System.out.println("5. Display Books");
+         System.out.println("6. Exit");
+         System.out.print("Enter choice: ");
+         int var3 = var1.nextInt();
+         switch (var3) {
+            case 1:
+               System.out.print("Enter Book ID: ");
+               int var4 = var1.nextInt();
+               var1.nextLine();
+               System.out.print("Enter Title: ");
+               String var5 = var1.nextLine();
+               System.out.print("Enter Author: ");
+               String var6 = var1.nextLine();
+               var2.addBook(new Book(var4, var5, var6));
+               break;
+            case 2:
+               System.out.print("Enter Member ID: ");
+               int var7 = var1.nextInt();
+               var1.nextLine();
+               System.out.print("Enter Member Name: ");
+               String var8 = var1.nextLine();
+               var2.addMember(new Member(var7, var8));
+               break;
+            case 3:
+               System.out.print("Enter Book ID to issue: ");
+               int var9 = var1.nextInt();
+               System.out.print("Enter Member ID: ");
+               int var10 = var1.nextInt();
+               var2.issueBook(var9, var10);
+               break;
+            case 4:
+               System.out.print("Enter Book ID to return: ");
+               int var11 = var1.nextInt();
+               var2.returnBook(var11);
+               break;
+            case 5:
+               var2.displayBooks();
+               break;
+            case 6:
+               System.out.println("Exiting...");
+               var1.close();
+               return;
+            default:
+               System.out.println("Invalid choice!");
+         }
+      }
+   }
+}
